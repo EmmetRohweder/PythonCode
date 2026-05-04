@@ -1,7 +1,7 @@
 import arcpy
 import pandas as pd
 import matplotlib.pyplot as plt
-import Lab4_functions as l4
+import ER_lab4_functions as l4
 import importlib
 
 
@@ -24,7 +24,7 @@ import importlib
 #   
 # Set the workspace to point to the geodatabase you are using for this lab
 
-arcpy.env.workspace = r"R:\2025\Spring\GEOG562\Instructors\kennedy_2025\Lab4\Lab4_arcproject_REK\Lab4_arcproject_REK.gdb" 
+arcpy.env.workspace = r"R:\2026\Spring\GEOG562\Students\rohwedee\Lab4\lab4_arcproject_ER\lab4_arcproject_ER.gdb"
 
 ############################################################################
 # Block 3:  We are going to work with the notion of extending raster objects
@@ -47,7 +47,7 @@ print(r.metadata["bounds"])
 #  Why do we need to use the "super()" function in the definition of the SmartRaster?
 
 # Your answer:
-
+# We use the super() function because
 
 
 
@@ -93,7 +93,7 @@ else:
 #    set them here -- why did it work?
 
 #  Your answer:
-
+# 
 
 
 

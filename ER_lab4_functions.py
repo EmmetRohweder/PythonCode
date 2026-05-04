@@ -32,21 +32,32 @@ class SmartRaster(arcpy.Raster):
         }
 
 
-    # def calculate_ndvi(self,  band4_index = 4, band3_index = 3):
+    def calculate_ndvi(self,  band4_index = 4, band3_index = 3):
 
     #     """Calculate NDVI using the NIR and Red bands."""
        
     #     # set up an indicator about whether things work for later
-    #     okay = True
+        okay = True
 
-    #     #embed everything in a try/except block
+    #     # embed everything in a try/except block
     #     # First get the bands.  You can use the band numbers to get the bands
     #     #   from the raster. 
 
     #     # Your code:
+        try: 
 
+            # check that the raster exists
+            if not arcpy.Exists(self.raster_path): 
+                return False, f"{self.raster_path} does not exist in {arcpy.env.workspace}"
+            
+            # load NIR band into a raster object
+            nir = arcpy.Raster(f"{self.raster_path}/Band_{band4_index}")
 
-      
+            # load red band into a raster object
+            red = arcpy.Raster(f"{self.raster_path}/Band_{band3_index}")
+        
+        except Exception as e:
+            return False, e
 
 
 
@@ -60,9 +71,13 @@ class SmartRaster(arcpy.Raster):
     #     #   okay, e as the exception if it didn't.
 
     #     #your code:
+        try:
+            # calculate NDVI
+            ndvi = (nir - red) / (nir + red)
+            return True, ndvi
 
-
-       
+        except Exception as e:
+            return False, e
 
 
 
